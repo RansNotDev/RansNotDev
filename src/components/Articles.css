@@ -1,4 +1,4 @@
-/* ═══════════════════════════════════════════════════════════
+﻿/* ═══════════════════════════════════════════════════════════
    ARTICLES / WRITING SECTION
    ═══════════════════════════════════════════════════════════ */
 .articles {
@@ -254,7 +254,6 @@
 
 .articles__card:hover {
   border-color: var(--accent);
-  transform: translateY(-3px);
 }
 
 .articles__card:hover .articles__read-link {

@@ -6,7 +6,6 @@ import Projects from './components/Projects'
 import Certifications from './components/Certifications'
 import Articles from './components/Articles'
 import Footer from './components/Footer'
-import Cursor from './components/Cursor'
 import './App.css'
 
 // Chat widget is not needed for first paint; load it separately
@@ -37,14 +36,12 @@ function App() {
 
   return (
     <div className="app">
-      {/* Custom cursor overlay — mouse users only; no-ops on touch */}
-      <Cursor />
 
       {/* Top Nav with active tracking and explicit theme toggle */}
       <Nav theme={theme} toggleTheme={toggleTheme} />
 
       <main>
-        <Hero theme={theme} toggleTheme={toggleTheme} />
+        <Hero theme={theme} />
         <AboutSection />
         <Projects />
         <Certifications />

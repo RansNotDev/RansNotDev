@@ -198,17 +198,21 @@ export default function Chat() {
     }
   }, [open])
 
+  // Keep the latest handleSend (fresh history/loading) for the event listener below
+  const sendRef = useRef(null)
+  sendRef.current = handleSend
+
   // Support opening chat from other components via custom event
   useEffect(() => {
     const handleOpenAi = (e) => {
       setOpen(true)
       if (e.detail?.query) {
-        handleSend(e.detail.query)
+        sendRef.current(e.detail.query)
       }
     }
     window.addEventListener('open-notdev-ai', handleOpenAi)
     return () => window.removeEventListener('open-notdev-ai', handleOpenAi)
-  }, [loading])
+  }, [])
 
   function handleResetChat() {
     try {
