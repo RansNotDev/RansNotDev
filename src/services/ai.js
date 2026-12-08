@@ -51,7 +51,7 @@ export async function sendMessage(history, userMessage, onChunk) {
   if (message.length > MAX_MESSAGE_LENGTH) throw new Error(`Please keep questions under ${MAX_MESSAGE_LENGTH} characters.`)
 
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 16000)
+  const timeout = setTimeout(() => controller.abort(), 14000)
 
   try {
     const response = await fetch('/api/chat', {

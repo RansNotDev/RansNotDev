@@ -5,9 +5,13 @@ const windows = new Map()
 const WINDOW_MS = 60_000
 const MAX_REQUESTS = 25
 const MAX_BODY_BYTES = 8_000
-const GENERATION_BUDGET_MS = 18_000
-const PROVIDER_TIMEOUT_MS = 7_500
+// Vercel maxDuration for this function is 15s (vercel.json) and the browser gives up at 14s (src/services/ai.js).
+// The generation budget stays below both so a reply or the fallback message always arrives first.
+const GENERATION_BUDGET_MS = 11_000
+const PROVIDER_TIMEOUT_MS = 5_000
 const EXHAUSTED_COOLDOWN_MS = 45_000
+const TRANSIENT_COOLDOWN_MS = 20_000
+const PERMANENT_COOLDOWN_MS = 30 * 60_000
 const exhaustedUntil = new Map()
 let lastPruneAt = 0
 
@@ -87,13 +91,28 @@ function isLimitError(status, body) {
   return /rate.?limit|quota|capacity|insufficient_quota|too many requests|out of credits|resource.?exhausted|billing|limit exceeded/i.test(body)
 }
 
-function markExhausted(name) {
-  exhaustedUntil.set(name, Date.now() + EXHAUSTED_COOLDOWN_MS)
+// Account/config errors (bad key, no credits, blocked by policy) do not fix themselves between requests.
+function isPermanentError(status) {
+  return [401, 402, 403, 404].includes(status)
+}
+
+function markTransient(name) {
+  exhaustedUntil.set(name, { until: Date.now() + TRANSIENT_COOLDOWN_MS, permanent: false })
+}
+
+function markFailed(name, status, body) {
+  if (isPermanentError(status)) {
+    exhaustedUntil.set(name, { until: Date.now() + PERMANENT_COOLDOWN_MS, permanent: true })
+  } else if (isLimitError(status, body)) {
+    exhaustedUntil.set(name, { until: Date.now() + EXHAUSTED_COOLDOWN_MS, permanent: false })
+  } else {
+    markTransient(name)
+  }
 }
 
 function stillCooling(name) {
-  const until = exhaustedUntil.get(name)
-  return Boolean(until && Date.now() < until)
+  const entry = exhaustedUntil.get(name)
+  return Boolean(entry && Date.now() < entry.until)
 }
 
 async function fetchWithTimeout(url, options, timeout) {
@@ -138,7 +157,7 @@ async function callOpenAI(name, url, key, model, messages, timeout, extraHeaders
     const raw = await response.text()
     if (!response.ok) {
       console.warn(`[chat] ${name} (${model}): HTTP ${response.status} — ${raw.slice(0, 200)}`)
-      if (isLimitError(response.status, raw)) markExhausted(name)
+      markFailed(name, response.status, raw)
       return null
     }
 
@@ -152,6 +171,7 @@ async function callOpenAI(name, url, key, model, messages, timeout, extraHeaders
     return text
   } catch (err) {
     console.warn(`[chat] ${name}: request failed — ${err.message}`)
+    markTransient(name)
     return null
   }
 }
@@ -178,7 +198,7 @@ async function callGemini(messages, timeout) {
     const raw = await response.text()
     if (!response.ok) {
       console.warn(`[chat] gemini (${model}): HTTP ${response.status} — ${raw.slice(0, 200)}`)
-      if (isLimitError(response.status, raw)) markExhausted('gemini')
+      markFailed('gemini', response.status, raw)
       return null
     }
 
@@ -192,6 +212,7 @@ async function callGemini(messages, timeout) {
     return text
   } catch (err) {
     console.warn(`[chat] gemini: failed — ${err.message}`)
+    markTransient('gemini')
     return null
   }
 }
@@ -325,10 +346,9 @@ async function generate(messages) {
   // Emergency Retry Pass if primary providers were temporarily cooling down
   if (deadline - Date.now() > 2500) {
     console.info('[chat] emergency cooldown reset on primary providers')
-    exhaustedUntil.delete('gemini')
-    exhaustedUntil.delete('mistral')
-    exhaustedUntil.delete('openrouter')
-    exhaustedUntil.delete('groq')
+    for (const name of ['gemini', 'mistral', 'openrouter', 'groq']) {
+      if (!exhaustedUntil.get(name)?.permanent) exhaustedUntil.delete(name)
+    }
 
     const emergencyProviders = providers.slice(0, 4)
     for (const provider of emergencyProviders) {

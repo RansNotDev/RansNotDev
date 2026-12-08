@@ -3,9 +3,8 @@ import { socialLinks } from '../data/socials'
 import InteractivePortrait from './InteractivePortrait'
 import './Hero.css'
 
-export default function Hero({ theme = 'dark', toggleTheme }) {
+export default function Hero({ theme = 'dark' }) {
   const isDark = theme === 'dark'
-  const nextLabel = `Switch to ${isDark ? 'light' : 'dark'} mode`
 
   return (
     <section className="hero" id="hero">
@@ -67,11 +66,7 @@ export default function Hero({ theme = 'dark', toggleTheme }) {
         </div>
 
         <aside className="hero__visual" aria-label="Profile">
-          <InteractivePortrait
-            isDark={isDark}
-            toggleTheme={toggleTheme}
-            nextLabel={nextLabel}
-          />
+          <InteractivePortrait isDark={isDark} />
         </aside>
       </div>
     </section>

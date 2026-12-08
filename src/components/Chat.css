@@ -134,7 +134,8 @@
   opacity: 0;
   transform: translateY(14px) scale(0.96);
   pointer-events: none;
-  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color var(--duration-fast);
+  visibility: hidden;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color var(--duration-fast), visibility 0s linear 0.28s;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -143,6 +144,8 @@
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: all;
+  visibility: visible;
+  transition-delay: 0s;
   border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
 }
 

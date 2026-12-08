@@ -1,4 +1,4 @@
-.projects {
+﻿.projects {
   position: relative;
   padding: var(--space-3xl) 0;
   background: var(--bg);
@@ -183,7 +183,6 @@
 }
 
 .projects--revealed .projects__card:hover {
-  transform: translateY(-4px);
   border-color: var(--accent);
   box-shadow: var(--shadow-md);
 }
@@ -209,7 +208,7 @@
 }
 
 .projects__card:hover .projects__card-img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 .projects__card-body {
