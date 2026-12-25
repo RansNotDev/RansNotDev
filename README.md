@@ -1,6 +1,6 @@
 <div align="center">
 
-# `RansNotDev // PORTFOLIO_CORE_v2026 >_`
+# Rany Boy Templado · Software Engineering Portfolio
 
 <p align="center">
   <a href="https://ransnotdev.vercel.app">
@@ -38,6 +38,48 @@
 </div>
 
 ---
+
+## Featured projects
+
+| Project | What it does |
+| --- | --- |
+| [GalaMoto](https://github.com/RansNotDev/GalaMoto) | Helps motorcycle riders in the Philippines track rides, estimate fuel range and navigate offline. |
+| [Video Translator](https://github.com/RansNotDev/video-translator) | Transcribes video and translates speech into English and Filipino. |
+| [Bedspace Bill Manager](https://github.com/RansNotDev/bedspace-bills) | Helps boarding house residents manage shared utility bills. |
+| [Nameless Ink](https://github.com/RansNotDev/Nameless_Ink) | Lets people share anonymous quotes and get AI feedback on their writing. |
+| [Club Event Portal](https://github.com/RansNotDev/SCEPS) | Organizes student club memberships and events. |
+| [Project & Task Manager](https://github.com/RansNotDev/ssc) | Brings projects, tasks, discussions and progress reports together. |
+
+<details>
+<summary>More projects and practice work</summary>
+
+#### Business and community
+
+- [Barangay Event Scheduler](https://github.com/RansNotDev/Barangay-Event-Scheduler-)
+- [Dental Clinic Management System](https://github.com/RansNotDev/Dental_Clinic)
+- [DrHealth Hospital Management System](https://github.com/RansNotDev/drhealth)
+- [Hardware Ordering System](https://github.com/RansNotDev/Hardware-Ordering-System-PHP)
+- [Hotel Management System](https://github.com/RansNotDev/Hotel-System)
+
+#### Apps and tools
+
+- [Age Counter](https://github.com/RansNotDev/Age-counter)
+- [Capstone Title Generator](https://github.com/RansNotDev/CAPSTONE-TITLE-GENERATOR)
+- [Dating App Clone](https://github.com/RansNotDev/Dating)
+- [Fitness App](https://github.com/RansNotDev/fitness-app)
+- [Macro Calculator](https://github.com/RansNotDev/clone)
+- [Yearner Student ID Generator](https://github.com/RansNotDev/Yearner_Student_ID)
+
+#### Practice and profile design
+
+- [Bootstrap Starter Page](https://github.com/RansNotDev/NewYearGrind)
+- [Python Programming Exercises](https://github.com/RansNotDev/PythonProjects)
+- [GitHub Profile Introduction](https://github.com/RansNotDev/RansNotDevss)
+- [GitHub Tech Stack Showcase](https://github.com/RansNotDev/RansNotDevssss)
+
+</details>
+
+## Portfolio website
 
 ### `// 01. ARCHITECTURE OVERVIEW`
 
