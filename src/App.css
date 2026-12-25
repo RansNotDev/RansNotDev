@@ -7,30 +7,35 @@
 }
 :root,
 [data-theme='dark'] {
-  --bg: #171716;
-  --card: #222220;
-  --bg-2: #1e1e1c;
-  --card-strong: #30302d;
-  --border: #41413e;
-  --border-strong: #63635d;
-  --accent: #ff6548;
-  --accent-soft: #42241f;
-  --red: #ff4927;
-  --font-display: Arial, sans-serif;
-  --font-sans: Arial, sans-serif;
-  --radius-lg: 6px;
+  --bg: #102326;
+  --card: #183135;
+  --bg-2: #163034;
+  --card-strong: #234247;
+  --text: #faf1da;
+  --text-muted: #c1d0ca;
+  --text-dim: #a1b7b3;
+  --border: #365256;
+  --border-strong: #648683;
+  --accent: #ffa275;
+  --accent-soft: #543828;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Segoe UI', Arial, sans-serif;
+  --font-mono: Consolas, monospace;
+  --radius-lg: 5px;
   --radius-xl: 8px;
 }
 [data-theme='light'] {
-  --bg: #f8f8f4;
-  --text: #191917;
-  --card: white;
-  --card-strong: white;
-  --bg-2: #efefea;
-  --border: #d1d1ca;
-  --border-strong: #aaa;
-  --accent: #bd3017;
-  --accent-soft: #ffe5dc;
+  --bg: #fcfaf3;
+  --text: #10383b;
+  --text-muted: #3c5857;
+  --text-dim: #506968;
+  --card: #fffdf7;
+  --card-strong: #fffdf7;
+  --bg-2: #f2f0e6;
+  --border: #cbd4c8;
+  --border-strong: #829a93;
+  --accent: #a23b1e;
+  --accent-soft: #ffdfc3;
 }
 .mast,
 .intro,
@@ -64,16 +69,14 @@
 .career h2,
 .directory h2,
 .footer h2 {
-  font:
-    600 clamp(30px, 4vw, 52px)/1.1 Arial,
-    sans-serif;
-  letter-spacing: -0.065em;
+  font: 400 clamp(34px, 4vw, 48px)/1.12 var(--font-display);
+  letter-spacing: -.045em;
   color: var(--text);
 }
 .directory, .footer {
   width: min(1120px, 89%);
   margin: auto;
-  border-top: 1px solid var(--text);
+  border-top: 1px solid var(--border-strong);
   padding: 40px 0 72px;
 }
 .directoryHeader {

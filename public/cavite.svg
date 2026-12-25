@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">Rany Boy Templado</title>
+  <desc id="desc">A lake seen from the hills of Cavite. A fishing boat crosses the reflection of the setting sun.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f6f0dc"/><stop offset="1" stop-color="#ffce92"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#f4c28c"/><stop offset="1" stop-color="#75aaa1"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="bird" d="M0 0q9 -2 13 5q4 -9 14 -10q-9 4 -13 14Q9 2 0 0"/>
+    <path id="frond" d="M0 0Q34 -35 81 -8L63 -12L70 -6L51 -13L55 -8L40 -14L44 -9L28 -11L30 -7L19 -8Z"/>
+    <g id="palm">
+      <path d="M-4 0Q1 -57 22 -118Q8 -58 4 0Z"/>
+      <g transform="translate(21 -115)">
+        <use href="#frond" transform="rotate(-18) scale(.86)"/>
+        <use href="#frond" transform="rotate(19) scale(.93)"/>
+        <use href="#frond" transform="rotate(53) scale(.78)"/>
+        <use href="#frond" transform="rotate(86) scale(.55)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(34) scale(.84)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(5)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(-31) scale(.78)"/>
+        <use href="#frond" transform="rotate(-69) scale(.55)"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1200V350H0Z"/>
+  <circle cx="889" cy="149" r="91" fill="#e96038"/>
+  <path fill="#fff0cc" d="M713 110h82l23 -5 58 7H713zM935 139l88 -9 32 4 115 5zM911 148h129l-97 3zM538 188l112 -5 77 5z"/>
+  <g fill="#173f43">
+    <use href="#bird" transform="translate(690 112) rotate(-8)"/>
+    <use href="#bird" transform="translate(735 87) rotate(10) scale(.72)"/>
+    <use href="#bird" transform="translate(663 90) scale(.6)"/>
+  </g>
+  <path fill="#d99c72" d="M0 221L55 205 139 223 194 218 320 239 427 218 494 227 560 211 612 215 654 205 680 209 737 193 790 203 840 193 915 203 951 192 1033 178 1125 193 1200 166V270H0Z"/>
+  <path fill="#789589" d="M0 217L148 230 194 226 287 238 364 233 434 246 541 232 630 222 692 226 747 216 787 221 856 212 910 217 979 197 1020 207 1115 176 1200 192V264H0Z"/>
+  <path fill="url(#water)" d="M0 239H1200V350H0Z"/>
+  <path fill="#ffe0a2" d="M809 239h163l-69 4 39 2-116 3 86 2-59 4 91 2-68 4 40 2-76 4 70 2-43 4 69 3-83 4 58 4-37 2 53 4-116 5 59 4-39 2 67 4-99 3 68 8-67 1 64 8-28 4-35 1-5 -7 16 -5-29 -3 28 -4-12 -8 27 -5-39 -8 35 -4-25 -6 24 -6-29 -6 38 -7-64 -4 52 -5-63 -5 63 -4z"/>
+  <path fill="#386f6d" d="M376 261l66 -8 29 -8 52 -5 41 -15 42 -3 24 -25 36 -9 35 2 37 -3 23 23 17 7 46 22 35 8 27 10-118 3-157 -1z"/>
+  <path fill="#205356" d="M470 261l93 -16 41 -3 25 -13 27 -29 39 -5-25 9-22 33 34 -28 27 -4 26 -14 21 22-18 -9-18 16 25 -5 43 20 44 15 46 7-92 6z"/>
+  <path fill="#50877d" d="M0 210L95 217 146 238 229 245 289 262 388 269H0ZM1200 193l-103 10-53 25-57 9-42 11h255z"/>
+  <path fill="none" stroke="#f8e5b5" stroke-width="2" d="M304 276h197m-48 9h94m98 -14h68m-96 0h17m129 27h69m-171 14h91m203 -41h64m-486 19h52m-116 21h106m46 16h195"/>
+  <g fill="#123c40" transform="translate(729 291)">
+    <path d="M-43 -6Q-13 -1 38 -6L29 1H-32ZM-25 -9h45l-9 -5h-28zM-21 -8h2v6h-2zM13 -8h2v6h-2zM-35 4h64v1h-64z"/>
+    <path stroke="#123c40" d="M-19 -5l-8 9M14 -4l9 8M-3 -10v-13"/>
+  </g>
+  <path fill="#245a55" d="M0 234l90 11 41 15 101 4 25 13 88 9 64 19 59 6 74 32 57 7H0ZM1200 209l-53 14-19 16-44 19-39 6-26 15-55 9-29 17-85 45h350z"/>
+  <g fill="#10383b">
+    <path d="M0 252l45 6 24 18 27 -3 57 16 18 -1 56 14 44 -2 45 17 42 4 86 29H0ZM1200 218l-29 20-26 -2-18 21-29 -1-42 14-14 18-44 5-13 14-43 7-44 24-59 12h361Z"/>
+    <use href="#palm" transform="translate(1087 298) scale(1.48)"/>
+    <use href="#palm" transform="translate(1157 290) scale(-.83 .83)"/>
+    <use href="#palm" transform="translate(1031 306) rotate(-22) scale(.65)"/>
+    <use href="#palm" transform="translate(115 318) rotate(-19) scale(.65)"/>
+    <use href="#palm" transform="translate(62 308) scale(.51)"/>
+  </g>
+  <rect width="1200" height="350" filter="url(#paper)" opacity=".14"/>
+  <g fill="#10383b" font-family="Georgia, 'Times New Roman', serif">
+    <text x="51" y="108" font-size="91" letter-spacing="-4">Rany Boy</text>
+    <text x="51" y="191" font-size="91" letter-spacing="-4" font-style="italic">Templado</text>
+  </g>
+</svg>

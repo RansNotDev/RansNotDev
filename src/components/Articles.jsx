@@ -107,9 +107,6 @@ export default function Articles() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="articles-reader__bar">
-              <div className="articles-reader__dots" aria-hidden="true">
-                <span /><span /><span />
-              </div>
               <span className="articles-reader__bar-title">Part {activeArticle.number} · {activeArticle.readTime}</span>
               <button
                 ref={closeRef}

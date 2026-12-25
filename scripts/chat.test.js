@@ -46,7 +46,7 @@ test('configured model responses take priority and failures fall back', async t 
   assert.equal((await ask('Rany’s background')).text, 'Test response')
   provider.mock.mockImplementation(async () => new Response('', { status: 429 }))
   assert.match((await ask('DentalCare')).text, /dentist/)
-  assert.match((await ask('PhysiCapital')).text, /asset/i)
+  assert.match((await ask('PhysiCapital')).text, /workout/i)
   assert.equal(provider.mock.callCount(), 2)
 })
 

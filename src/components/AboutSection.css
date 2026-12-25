@@ -1,25 +1,23 @@
-.career h2 {
-  margin-bottom: 32px;
+.career { display: grid; grid-template-columns: 34% 60%; justify-content: space-between; }
+.career ol { list-style: none; }
+.career li {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 14px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
 }
-.career details {
-  border-top: 1px solid var(--border);
-  padding: 20px 0;
+.career li:first-child { padding-top: 0; }
+.career li span { font-size: 14px; padding-top: 5px; }
+.career h3 { font: 400 24px/1.3 var(--font-display); letter-spacing: -.025em; }
+.career p, .career li span { color: var(--text-muted); }
+.career p { margin-top: 5px; }
+.toolDirectory { grid-column: 2; margin-top: 20px; }
+.career summary { font-size: 18px; cursor: pointer; }
+@media (max-width: 860px) {
+  .career { display: block; }
+  .career h2 { margin-bottom: 24px; }
 }
-.career summary {
-  font-size: clamp(18px, 2vw, 26px);
-  letter-spacing: -0.04em;
-  cursor: pointer;
-}
-.career small {
-  float: right;
-  line-height: 2.6;
-}
-.career p {
-  margin-top: 12px;
-}
-@media (max-width: 740px) {
-  .career small {
-    float: none;
-    display: block;
-  }
+@media (max-width: 560px) {
+  .career li { grid-template-columns: 1fr; gap: 6px; }
 }

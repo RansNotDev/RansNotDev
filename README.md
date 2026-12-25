@@ -1,35 +1,19 @@
-# Rany Boy Templado
+[![Rany Boy Templado — an illustrated view across the lake from Cavite](./public/cavite.svg)](https://www.ranytemplado.tech/)
 
-Associate Software Engineer in Cavite, Philippines. I work on SAP S/4HANA data migration and build web applications with React, PHP and SQL.
+**Associate Software Engineer** · Trece Martires, Cavite, Philippines
 
-[Portfolio](https://www.ranytemplado.tech/) · [LinkedIn](https://www.linkedin.com/in/ranyboy-templado) · [Get in touch](https://www.ranytemplado.tech/#contact)
+In my previous data entry role, I tracked down mismatches in billing records. Today I work on [SAP S/4HANA data migration](https://www.ranytemplado.tech/#sap-migration). I map fields between systems, check the data before importing it and compare each migrated row with its source.
 
-## Selected work
+I also build web applications with React, PHP and MySQL.
 
-- **SAP S/4HANA** — Map legacy records, validate imports and reconcile individual rows.
-- **PhysiCapital** — Track physical assets and report on portfolio value.
-- **Urban & Co.** — Coordinate property listings and viewings across clients, agents and administrators.
+[Portfolio](https://www.ranytemplado.tech/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/ranyboy-templado) &nbsp; · &nbsp; [Résumé (PDF)](./public/Rany_Boy_Templado_Resume.pdf) &nbsp; · &nbsp; [Email me](mailto:ranyboytemplado001@gmail.com)
 
-[Browse all six projects](https://www.ranytemplado.tech/#projects) or [read my career notes](https://www.ranytemplado.tech/#articles).
+### Selected projects
 
-## Run locally
+- [DentalCare](https://www.ranytemplado.tech/#dental-clinic) — Appointment booking, reminders and role-based access to patient records. Built with PHP and MySQL.
+- [Urban & Co.](https://www.ranytemplado.tech/#real-estate) — A property viewing calendar with separate tools for agents and clients.
+- [Portfolio assistant](./api/chat.js) — A look at how I handle provider timeouts and keep common questions answerable when the model is offline. [See the tests](./scripts/chat.test.js).
 
-Use Node.js 22 and npm from the repository root.
+### [Notes for new developers](https://www.ranytemplado.tech/#articles)
 
-```sh
-npm ci
-npm run dev
-```
-
-Vite serves the React frontend. Run `npm run build` to generate `dist/` and `npm run preview` to inspect the production bundle.
-
-Vite serves the chat and contact API routes locally. For live chat, configure a server-side provider such as `GEMINI_API_KEY`. Without one, chat can still answer common questions from the portfolio. Contact uses `RESEND_API_KEY` with optional `CONTACT_FROM` and `CONTACT_TO`. Keep credentials out of Git and client-side Vite variables.
-
-## Editing the site
-
-- Update the introduction in `src/components/Hero.jsx` and social profiles in `src/data/socials.js`.
-- Edit the gallery in `src/components/Projects.jsx` and place screenshots in `public/projects/`.
-- Update career entries in `src/components/AboutSection.jsx` and credentials in `src/components/Certifications.jsx`.
-- Keep the assistant's answers consistent with the site by updating `src/data/portfolioKnowledge.js`.
-
-Vercel serves the Vite build and the functions in `api/`. Routing and security headers live in `vercel.json`. When changing domains, update the canonical and social URLs in `index.html`, the sitemap, robots.txt and the provider referrer in `api/chat.js`.
+I graduated in IT in 2025. I write about the parts of starting a software career that came up outside class, from finding a mentor to dealing with burnout.

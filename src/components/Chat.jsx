@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
 import { sendMessage } from '../services/ai'
-import NotDevSprite from './NotDevSprite'
 import './Chat.css'
 
 const suggestions = ['Show me Rany’s projects', 'What is his SAP experience?', 'How can I contact Rany?']
@@ -244,20 +243,11 @@ export default function Chat() {
   }
 
   return (
-    <>
-      <button aria-label="Ask about Rany" className="chat-fab" onClick={() => setOpen(true)}
-        aria-haspopup="dialog" aria-controls="portfolio-chat" title="Open chat (Ctrl or ⌘ + K)">
-        <NotDevSprite size={26} animated={false} /> Ask about Rany
-      </button>
-
       <dialog ref={dialog} id="portfolio-chat" className="chat-window"
         aria-label="Portfolio assistant" onCancel={() => setOpen(false)}
         onClick={e => { if (e.target === e.currentTarget) setOpen(false) }}>
         <div className="chat-header">
           <div className="chat-header__info">
-            <div className="chat-header__sprite-box">
-              <NotDevSprite size={32} animated={false} />
-            </div>
             <div className="chat-header__meta">
               <span className="chat-header__name">notDev.ai</span>
               <span className="chat-header__status">Portfolio assistant</span>
@@ -381,6 +371,5 @@ export default function Chat() {
           </div>
         </div>
       </dialog>
-    </>
   )
 }

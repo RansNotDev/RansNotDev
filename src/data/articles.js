@@ -22,7 +22,7 @@ export const articles = [
   {
     id: 1,
     number: '01',
-    title: 'The "Unspoken" Skills That Turn CS Students Into Hirable Engineers',
+    title: 'Four skills I use at work that school didn’t grade',
     category: 'career',
     categoryLabel: 'Career Growth / Advice',
     readTime: '5 min read',
@@ -62,7 +62,7 @@ export const articles = [
   {
     id: 2,
     number: '02',
-    title: 'Building Network Equity: Why Joining Tech Communities & Virtual Meetups Accelerates Your Growth',
+    title: 'Why I make time for tech meetups',
     category: 'community',
     categoryLabel: 'Community / Networking',
     readTime: '4 min read',
@@ -109,7 +109,7 @@ export const articles = [
   {
     id: 3,
     number: '03',
-    title: 'Seeking Mentors Early: How Feedback Loops Shorten Your Learning Curve in Engineering',
+    title: 'What to ask a mentor when you’re stuck',
     category: 'mentorship',
     categoryLabel: 'Mentorship / Personal Development',
     readTime: '4 min read',
@@ -145,7 +145,7 @@ export const articles = [
   {
     id: 4,
     number: '04',
-    title: 'Burnout, Imposter Syndrome, and the Tech Journey: What They Don\u2019t Teach in College',
+    title: 'Burnout and self-doubt after graduation',
     category: 'mindset',
     categoryLabel: 'Mindset / Career Strategy',
     readTime: '4 min read',
@@ -178,7 +178,7 @@ export const articles = [
   {
     id: 5,
     number: '05',
-    title: 'From Classroom to Industry: Building a Proactive Growth Mindset Before Graduation',
+    title: 'Getting ready for work while you’re still in school',
     category: 'mindset',
     categoryLabel: 'Professional Growth / Mindset',
     readTime: '3 min read',

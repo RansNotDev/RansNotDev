@@ -5,13 +5,15 @@ export default function Nav({ theme, toggleTheme }) {
   return (
     <header className="mast">
       <a href="#hero" className="logo" aria-label="Rany Templado home">
-        RT<span>.</span>
+        RansNotDev
       </a>
       <nav>
         <a href="#projects">Work</a>
         <a href="#about">About</a>
         <a href="#certifications">Credentials</a>
         <a href="#articles">Writing</a>
+        <button className="ask" aria-haspopup="dialog" title="Ask about Rany (Ctrl or ⌘ + K)"
+          onClick={() => window.dispatchEvent(new Event('open-notdev-ai'))}>Ask</button>
       </nav>
       <button aria-label="Toggle color theme" onClick={toggleTheme}>
         <Icon name={theme === 'light' ? 'moon' : 'sun'} size={20} />

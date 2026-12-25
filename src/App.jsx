@@ -37,11 +37,10 @@ function App() {
   return (
     <div className="app">
 
-      {/* Top Nav with active tracking and explicit theme toggle */}
       <Nav theme={theme} toggleTheme={toggleTheme} />
 
       <main>
-        <Hero theme={theme} />
+        <Hero />
         <Projects />
         <AboutSection />
         <Certifications />
