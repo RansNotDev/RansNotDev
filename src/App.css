@@ -5,3 +5,73 @@
   position: relative;
   transition: background-color var(--duration-normal);
 }
+:root,
+[data-theme='dark'] {
+  --bg: #171716;
+  --card: #222220;
+  --bg-2: #1e1e1c;
+  --card-strong: #30302d;
+  --border: #41413e;
+  --border-strong: #63635d;
+  --accent: #ff6548;
+  --accent-soft: #42241f;
+  --red: #ff4927;
+  --font-display: Arial, sans-serif;
+  --font-sans: Arial, sans-serif;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+}
+[data-theme='light'] {
+  --bg: #f8f8f4;
+  --text: #191917;
+  --card: white;
+  --card-strong: white;
+  --bg-2: #efefea;
+  --border: #d1d1ca;
+  --border-strong: #aaa;
+  --accent: #bd3017;
+  --accent-soft: #ffe5dc;
+}
+.app .chat-fab:not(.chat-fab--open),
+.articles__prompt,
+.certs__prompt {
+  display: none;
+}
+.mast,
+.intro,
+.work,
+.career {
+  width: min(1120px, 89%);
+  margin: auto;
+}
+.mast a,
+.actions a {
+  text-decoration: none;
+}
+.mast button,
+.intro button,
+.work button {
+  background: none;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.mast a:hover,
+.mast button:hover,
+.actions a:hover,
+.actions button:hover,
+.career summary:hover {
+  color: var(--accent);
+}
+.work h2,
+.career h2,
+.articles .articles__heading,
+.certs .certs__heading {
+  font:
+    600 clamp(30px, 4vw, 52px)/1.1 Arial,
+    sans-serif;
+  letter-spacing: -0.065em;
+  color: var(--text);
+}

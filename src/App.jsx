@@ -42,8 +42,8 @@ function App() {
 
       <main>
         <Hero theme={theme} />
-        <AboutSection />
         <Projects />
+        <AboutSection />
         <Certifications />
         <Articles />
       </main>
