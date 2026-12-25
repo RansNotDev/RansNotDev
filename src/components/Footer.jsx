@@ -1,18 +1,13 @@
 import { useState, useEffect } from 'react'
 import Icon from './Icon'
-import { socialLinks } from '../data/socials'
+import { EMAIL, RESUME, socialLinks } from '../data/socials'
 import './Footer.css'
-
-const EMAIL = 'ranyboytemplado001@gmail.com'
-const RECIPIENT = 'Rany Templado'
 
 // Client-side format check (the server re-validates and does an MX lookup too)
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default function Footer() {
   const [copiedEmail, setCopiedEmail] = useState(false)
-  const [currentTime, setCurrentTime] = useState('')
-
   // Compose form state
   const [name, setName] = useState('')
   const [from, setFrom] = useState('')
@@ -20,23 +15,6 @@ export default function Footer() {
   const [body, setBody] = useState('')
   const [error, setError] = useState('')
   const [status, setStatus] = useState('idle') // idle | sending | sent
-
-  // Live GMT+8 Clock
-  useEffect(() => {
-    function updateClock() {
-      const now = new Date()
-      const timeStr = now.toLocaleTimeString('en-US', {
-        timeZone: 'Asia/Manila',
-        hour12: true,
-        hour: '2-digit',
-        minute: '2-digit',
-      })
-      setCurrentTime(timeStr)
-    }
-    updateClock()
-    const timer = setInterval(updateClock, 1000)
-    return () => clearInterval(timer)
-  }, [])
 
   // Auto reset copied email
   useEffect(() => {
@@ -122,17 +100,6 @@ export default function Footer() {
     }
   }
 
-  // Ask the personal AI assistant about Rany
-  function handleAskAi() {
-    window.dispatchEvent(
-      new CustomEvent('open-notdev-ai', {
-        detail: {
-          query: "Hi! Can you give me a summary of Rany's background, skills, and current focus?",
-        },
-      })
-    )
-  }
-
   const socialIconFor = { github: 'github', linkedin: 'linkedin', instagram: 'instagram' }
 
   return (
@@ -141,8 +108,7 @@ export default function Footer() {
 
         {/* ── Section Header ── */}
         <div className="footer__header">
-          <p className="footer__eyebrow">04 / Get In Touch</p>
-          <h2 className="footer__title">Let's connect.</h2>
+          <h2>Get in touch</h2>
         </div>
 
         {/* ── Two-Column Contact Console ── */}
@@ -150,21 +116,8 @@ export default function Footer() {
 
           {/* ── Left: Pitch + Direct Channels ── */}
           <div className="footer__pitch">
-            <h3 className="footer__pitch-title">
-              If you want to hire me,
-              <br />
-              <span className="footer__pitch-accent">send the details or contact me here.</span>
-            </h3>
-            <p className="footer__pitch-lead">
-              Open for software engineering roles, freelance work, and project
-              collaborations. Fill out the message and it lands straight in my inbox.
-            </p>
-
-            <div className="footer__status-badge">
-              <span className="footer__status-dot" />
-              <span>Local time · {currentTime || 'GMT+8'}</span>
-              <span className="footer__status-pill">Available for opportunities</span>
-            </div>
+            <p>I’m open to software engineering roles and freelance projects.
+              Tell me what you’re working on and where you need help.</p>
 
             {/* Copyable email chip */}
             <button
@@ -195,41 +148,12 @@ export default function Footer() {
                   <Icon name={socialIconFor[s.icon] || 'message'} size={16} />
                 </a>
               ))}
-              <button
-                type="button"
-                className="footer__social-circle footer__social-circle--disabled"
-                disabled
-                aria-disabled="true"
-                aria-label="Résumé is temporarily unavailable"
-                title="Résumé is temporarily unavailable"
-              >
-                <Icon name="article" size={16} />
-              </button>
+              <a href={RESUME} target="_blank" rel="noreferrer">Résumé (PDF) ↗</a>
             </div>
           </div>
 
           {/* ── Right: Mail-client Compose Card ── */}
           <form className="footer__compose" onSubmit={handleSend} noValidate>
-            <div className="footer__compose-bar">
-              <div className="footer__compose-dots" aria-hidden="true">
-                <span /><span /><span />
-              </div>
-              <span className="footer__compose-heading">New Message</span>
-              <button
-                type="submit"
-                className="footer__compose-send-top"
-                disabled={status === 'sending'}
-              >
-                <span aria-hidden="true">➤</span>
-                {status === 'sending' ? 'Sending…' : 'Send'}
-              </button>
-            </div>
-
-            <div className="footer__field footer__field--to">
-              <label className="footer__field-label">To:</label>
-              <span className="footer__to-pill">{RECIPIENT}</span>
-            </div>
-
             <div className="footer__field">
               <label htmlFor="cf-name" className="footer__field-label">Name:</label>
               <input
@@ -275,6 +199,7 @@ export default function Footer() {
 
             <textarea
               className="footer__compose-body"
+              aria-label="Message"
               placeholder="Hi Rany,"
               value={body}
               onChange={e => setBody(e.target.value)}
@@ -295,32 +220,14 @@ export default function Footer() {
             )}
 
             <div className="footer__compose-foot">
+              <button type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Send message ↗'}
+              </button>
               <span className="footer__compose-hint">
                 <kbd>Ctrl</kbd> <kbd>Return</kbd> to send
               </span>
             </div>
           </form>
-        </div>
-
-        {/* ── Personal AI Assistant Callout ── */}
-        <div className="footer__ai-callout">
-          <div className="footer__ai-callout-text">
-            <span className="footer__ai-callout-title">
-              <span className="footer__ai-spark" aria-hidden="true">✦</span> Want to know about Rany? Ask here.
-            </span>
-            <p className="footer__ai-callout-desc">
-              <strong>notDev.ai</strong> my personal AI assistant can answer anything about my
-              skills, projects, and background, 24/7.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="footer__ai-callout-btn"
-            onClick={handleAskAi}
-          >
-            <span>Ask notDev.ai</span>
-            <span aria-hidden="true">→</span>
-          </button>
         </div>
 
         {/* ── Minimalist Bottom Navigation ── */}

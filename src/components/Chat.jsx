@@ -3,15 +3,7 @@ import { sendMessage } from '../services/ai'
 import NotDevSprite from './NotDevSprite'
 import './Chat.css'
 
-const CONTINUOUS_SUGGESTIONS = [
-  "What is Rany's core tech stack?",
-  "Tell me about Rany's SAP migration experience",
-  "What automation workflows has Rany built?",
-  "Show me Rany's featured projects",
-  "How did Rany transition into software engineering?",
-  "What certifications does Rany hold?",
-  "How can I contact or hire Rany?",
-]
+const suggestions = ['Show me Rany’s projects', 'What is his SAP experience?', 'How can I contact Rany?']
 
 function safeHref(value) {
   try {
@@ -85,9 +77,8 @@ const STORAGE_KEY_HISTORY = 'notdev_chat_history_v2'
 
 const DEFAULT_MESSAGE = {
   role: 'model',
-  text: "Hi! I'm **notDev.ai**. Ask me anything about Rany's work, tech stack, or career.",
+  text: "What would you like to know about Rany?",
   id: 0,
-  timestamp: 'Online',
 }
 
 export default function Chat() {
@@ -99,7 +90,7 @@ export default function Chat() {
       if (saved) {
         const parsed = JSON.parse(saved)
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.map(m => ({ ...m, streaming: false }))
+          return parsed.map(m => m.id === 0 ? DEFAULT_MESSAGE : m)
         }
       }
     } catch (e) {
@@ -122,11 +113,7 @@ export default function Chat() {
   })
   const [copiedId, setCopiedId] = useState(null)
 
-  // Continuous falling suggestions near header
-  const [suggestionIndex, setSuggestionIndex] = useState(0)
-  const [animState, setAnimState] = useState('enter')
-  const [isPaused, setIsPaused] = useState(false)
-
+  const dialog = useRef(null)
   const bottomRef = useRef(null)
   const inputRef = useRef(null)
   const idRef = useRef(
@@ -136,10 +123,7 @@ export default function Chat() {
   // Persist messages across page reloads & closing chat
   useEffect(() => {
     try {
-      const completed = messages.filter(m => !m.streaming)
-      if (completed.length > 0) {
-        localStorage.setItem(STORAGE_KEY_MESSAGES, JSON.stringify(completed))
-      }
+      localStorage.setItem(STORAGE_KEY_MESSAGES, JSON.stringify(messages.slice(-60)))
     } catch (e) {
       console.warn('Failed to save chat messages', e)
     }
@@ -154,25 +138,21 @@ export default function Chat() {
     }
   }, [history])
 
-  // Smooth continuous falling suggestion cycle
   useEffect(() => {
-    if (isPaused) return
+    if (open) {
+      dialog.current.showModal()
+      inputRef.current.focus()
+    } else {
+      dialog.current.close()
+    }
+  }, [open])
 
-    const timer = setInterval(() => {
-      setAnimState('exit')
-      setTimeout(() => {
-        setSuggestionIndex(prev => (prev + 1) % CONTINUOUS_SUGGESTIONS.length)
-        setAnimState('enter')
-      }, 350)
-    }, 4000)
-
-    return () => clearInterval(timer)
-  }, [isPaused])
-
-  // Auto-scroll to bottom on new messages
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages])
+    if (open) {
+      const list = bottomRef.current.parentElement
+      list.scrollTop = list.scrollHeight
+    }
+  }, [open, messages, loading])
 
   // Keyboard shortcut listener (ESC to close, Ctrl+K / Cmd+K to toggle)
   useEffect(() => {
@@ -188,14 +168,6 @@ export default function Chat() {
 
     window.addEventListener('keydown', handleGlobalKeyDown)
     return () => window.removeEventListener('keydown', handleGlobalKeyDown)
-  }, [open])
-
-  // Auto focus input on open
-  useEffect(() => {
-    if (open) {
-      const timer = setTimeout(() => inputRef.current?.focus(), 150)
-      return () => clearTimeout(timer)
-    }
   }, [open])
 
   // Keep the latest handleSend (fresh history/loading) for the event listener below
@@ -221,14 +193,7 @@ export default function Chat() {
     } catch (e) {
       console.warn('Failed to clear chat storage', e)
     }
-    setMessages([
-      {
-        role: 'model',
-        text: "Conversation reset. What would you like to know about Rany?",
-        id: idRef.current++,
-        timestamp: 'Online',
-      },
-    ])
+    setMessages([DEFAULT_MESSAGE])
     setHistory([])
     inputRef.current?.focus()
   }
@@ -247,66 +212,32 @@ export default function Chat() {
     const msg = (text ?? input).trim()
     if (!msg || loading) return
 
+    inputRef.current?.focus()
     setInput('')
-    const userMsg = {
-      role: 'user',
-      text: msg,
-      id: idRef.current++,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    // Never store or forward an old admin passphrase as a chat question.
+    if (/^remove all time visit .+ here$/i.test(msg)) {
+      setMessages(prev => [...prev, { role: 'model', text: 'This command has been retired.', id: idRef.current++ }])
+      return
     }
+    const userMsg = { role: 'user', text: msg, id: idRef.current++ }
     setMessages(prev => [...prev, userMsg])
     setLoading(true)
-
-    const aiId = idRef.current++
-    setMessages(prev => [
-      ...prev,
-      {
-        role: 'model',
-        text: '',
-        id: aiId,
-        streaming: true,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      },
-    ])
-
-    let accumulated = ''
+    const answer = { role: 'model', id: idRef.current++ }
     try {
-      await sendMessage(history, msg, (chunk) => {
-        accumulated += chunk
-        setMessages(prev =>
-          prev.map(m => (m.id === aiId ? { ...m, text: accumulated } : m))
-        )
-      })
-
-      setMessages(prev =>
-        prev.map(m => (m.id === aiId ? { ...m, streaming: false } : m))
-      )
-      setHistory(prev => [
-        ...prev,
-        { role: 'user', text: msg },
-        { role: 'model', text: accumulated },
-      ].slice(-8))
-    } catch (err) {
-      console.error('[Chat error]', err)
-      setMessages(prev =>
-        prev.map(m =>
-          m.id === aiId
-            ? {
-                ...m,
-                text: err.message || 'The assistant encountered a temporary failure. Please try again.',
-                streaming: false,
-                error: true,
-              }
-            : m
-        )
-      )
+      const { text, source, refused } = await sendMessage(history, msg)
+      setMessages(prev => [...prev, { ...answer, text, source }])
+      if (!refused) {
+        setHistory(prev => [...prev, { role: 'user', text: msg }, { role: 'model', text }].slice(-8))
+      }
+    } catch (error) {
+      setMessages(prev => [...prev, { ...answer, error: true, text: error.message }])
     } finally {
       setLoading(false)
     }
   }
 
   function handleKey(e) {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault()
       handleSend()
     }
@@ -314,54 +245,22 @@ export default function Chat() {
 
   return (
     <>
-      {/* ── Floating Action Summoner (FAB) ── */}
-      <button
-        className={`chat-fab${open ? ' chat-fab--open' : ''}`}
-        onClick={() => setOpen(o => !o)}
-        aria-label={open ? 'Close notDev.ai chat' : 'Open notDev.ai chat (Ctrl+K)'}
-        aria-expanded={open}
-        aria-controls="portfolio-chat"
-        title={open ? 'Close chat (ESC)' : 'Ask notDev.ai (Ctrl+K)'}
-      >
-        {open ? (
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        ) : (
-          <div className="chat-fab__inner">
-            <NotDevSprite size={30} />
-            <span className="chat-fab__badge">
-              <span className="chat-fab__badge-dot" />
-              notDev.ai
-            </span>
-            <span className="chat-fab__shortcut-hint" aria-hidden="true">⌘K</span>
-          </div>
-        )}
+      <button aria-label="Ask about Rany" className="chat-fab" onClick={() => setOpen(true)}
+        aria-haspopup="dialog" aria-controls="portfolio-chat" title="Open chat (Ctrl or ⌘ + K)">
+        <NotDevSprite size={26} animated={false} /> Ask about Rany
       </button>
 
-      {/* ── Minimalist Chat Window ── */}
-      <div
-        id="portfolio-chat"
-        className={`chat-window${open ? ' chat-window--open' : ''}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="notDev.ai chat"
-        hidden={!open}
-      >
-
-        {/* ── Minimalist Header ── */}
+      <dialog ref={dialog} id="portfolio-chat" className="chat-window"
+        aria-label="Portfolio assistant" onCancel={() => setOpen(false)}
+        onClick={e => { if (e.target === e.currentTarget) setOpen(false) }}>
         <div className="chat-header">
           <div className="chat-header__info">
             <div className="chat-header__sprite-box">
-              <NotDevSprite size={28} />
+              <NotDevSprite size={32} animated={false} />
             </div>
             <div className="chat-header__meta">
               <span className="chat-header__name">notDev.ai</span>
-              <span className="chat-header__status">
-                <span className="chat-header__dot" />
-                <span>Online</span>
-              </span>
+              <span className="chat-header__status">Portfolio assistant</span>
             </div>
           </div>
 
@@ -369,6 +268,7 @@ export default function Chat() {
             <button
               type="button"
               className="chat-header__btn"
+              disabled={loading}
               onClick={handleResetChat}
               title="Reset conversation"
               aria-label="Reset conversation"
@@ -394,57 +294,23 @@ export default function Chat() {
           </div>
         </div>
 
-        {/* ── Falling Continuous Suggestions Bar ── */}
-        <div
-          className="chat-suggestion-ticker"
-          onClick={() => handleSend(CONTINUOUS_SUGGESTIONS[suggestionIndex])}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          title="Click to ask this question"
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSend(CONTINUOUS_SUGGESTIONS[suggestionIndex])
-          }}
-        >
-          <div className="chat-suggestion-ticker__content">
-            <span className="chat-suggestion-ticker__sparkle" aria-hidden="true">✦</span>
-            <span
-              key={suggestionIndex}
-              className={`chat-suggestion-ticker__text chat-suggestion-ticker__text--${animState}`}
-            >
-              {CONTINUOUS_SUGGESTIONS[suggestionIndex]}
-            </span>
-          </div>
-          <span className="chat-suggestion-ticker__hint" aria-hidden="true">
-            Ask ↵
-          </span>
-        </div>
-
-        {/* ── Message Stream ── */}
-        <div className="chat-messages" aria-live="polite">
+        <div className="chat-messages" role="log" aria-label="Conversation">
           {messages.map(msg => (
             <div
               key={msg.id}
               className={`chat-msg chat-msg--${msg.role}${msg.error ? ' chat-msg--error' : ''}`}
             >
-              {msg.role === 'model' && (
-                <div className="chat-msg__avatar-wrap">
-                  <NotDevSprite size={22} animated={msg.streaming} />
-                </div>
-              )}
-
               <div className="chat-msg__bubble-container">
                 <div className="chat-msg__bubble">
                   <div className="chat-msg__text">
-                    {parseMarkdown(msg.text)}
+                    {msg.role === 'model' ? parseMarkdown(msg.text) : msg.text}
                   </div>
-                  {msg.streaming && <span className="chat-msg__cursor">▌</span>}
+
                 </div>
 
-                {msg.role === 'model' && !msg.streaming && !msg.error && (
+                {msg.role === 'model' && msg.id !== 0 && !msg.error && (
                   <div className="chat-msg__meta-row">
-                    <span className="chat-msg__timestamp">{msg.timestamp || 'Online'}</span>
+                    {msg.source === 'portfolio' && <span>From the portfolio</span>}
                     <button
                       type="button"
                       className="chat-msg__copy-btn"
@@ -474,19 +340,12 @@ export default function Chat() {
             </div>
           ))}
 
-          {loading && (
-            <div className="chat-msg chat-msg--model chat-msg--thinking">
-              <div className="chat-msg__avatar-wrap">
-                <NotDevSprite size={22} animated />
-              </div>
-              <div className="chat-thinking-bubble">
-                <span className="chat-thinking-dot" />
-                <span className="chat-thinking-dot" />
-                <span className="chat-thinking-dot" />
-              </div>
+          {messages.length === 1 && messages[0].id === 0 && (
+            <div className="chat-prompts">
+              {suggestions.map(q => <button key={q} onClick={() => handleSend(q)}>{q}</button>)}
             </div>
           )}
-
+          {loading && <p role="status">Looking that up…</p>}
           <div ref={bottomRef} />
         </div>
 
@@ -498,11 +357,11 @@ export default function Chat() {
               id="chat-input"
               className="chat-input"
               type="text"
-              placeholder="Ask anything about Rany..."
+              aria-label="Your question"
+              placeholder="Ask about Rany’s work…"
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKey}
-              disabled={loading}
               maxLength={500}
               autoComplete="off"
             />
@@ -514,19 +373,14 @@ export default function Chat() {
               aria-label="Send message"
               title="Send (Enter)"
             >
-              {loading ? (
-                <span className="chat-send__spinner" />
-              ) : (
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                   <line x1="22" y1="2" x2="11" y2="13" />
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
                 </svg>
-              )}
             </button>
           </div>
         </div>
-
-      </div>
+      </dialog>
     </>
   )
 }

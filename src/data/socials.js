@@ -4,3 +4,6 @@ export const socialLinks = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/ranyboy-templado', icon: 'linkedin' },
   { name: 'Instagram', url: 'https://instagram.com/rans_going_404', icon: 'instagram' },
 ]
+
+export const EMAIL = 'ranyboytemplado001@gmail.com'
+export const RESUME = '/Rany_Boy_Templado_Resume.pdf'

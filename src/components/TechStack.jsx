@@ -74,9 +74,9 @@ const categories = [
 const workflows = [
   {
     id: 'ai-loop',
-    name: 'Agentic AI Loop',
+    name: 'Coding assistants',
     icon: '⚡',
-    summary: 'Autonomous cascade refactoring, multi-agent reasoning, and CLI execution.',
+    summary: 'Plan changes, edit code and review the diff before committing.',
     tools: ['antigravity', 'windsurf', 'codex', 'claude', 'github'],
   },
   {
@@ -97,7 +97,7 @@ const workflows = [
     id: 'fullstack-web',
     name: 'Modern Full-Stack',
     icon: '🌐',
-    summary: 'Component hierarchy, custom state engines, normalized DB, and edge delivery.',
+    summary: 'Build the interface, connect the database and deploy the site.',
     tools: ['react', 'vite', 'js', 'php', 'mysql', 'vercel'],
   },
 ]
@@ -105,7 +105,7 @@ const workflows = [
 export default function TechStack() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [activeWorkflow, setActiveWorkflow] = useState(null)
-  const [activeTech, setActiveTech] = useState('windsurf')
+  const [activeTech, setActiveTech] = useState('sap')
   const [search, setSearch] = useState('')
 
   // Current inspected tool
@@ -155,23 +155,10 @@ export default function TechStack() {
   }
 
   return (
-    <div className="tech-minimal" aria-labelledby="tech-heading">
-      {/* ── Section Header ── */}
-      <div className="tech-minimal__header">
-        <div className="tech-minimal__header-title-wrap">
-          <p className="tech-minimal__eyebrow">&gt; 02 / Tech Stack</p>
-          <h2 id="tech-heading" className="tech-minimal__heading">
-            Tools, Workflows & Systems.
-          </h2>
-        </div>
-        <p className="tech-minimal__lead">
-          A minimalist index of daily drivers across agentic software engineering, enterprise ERP data migration, and full-stack systems.
-        </p>
-      </div>
-
+    <div className="tech-minimal" aria-label="Tools and workflows">
       {/* ── Interactive Workflow Rail Presets ── */}
       <div className="tech-minimal__workflows-bar">
-        <span className="tech-minimal__workflows-label">INTERACTIVE FLOWS:</span>
+        <span className="tech-minimal__workflows-label">Workflows</span>
         <div className="tech-minimal__workflows-pills" role="tablist" aria-label="Workflow presets">
           {workflows.map(wf => {
             const isActive = activeWorkflow === wf.id
@@ -183,7 +170,7 @@ export default function TechStack() {
                 onClick={() => toggleWorkflow(wf.id)}
                 aria-pressed={isActive}
               >
-                <span className="tech-wf-pill__icon">{wf.icon}</span>
+
                 <span className="tech-wf-pill__name">{wf.name}</span>
                 {isActive && <span className="tech-wf-pill__dot" />}
               </button>
@@ -206,7 +193,7 @@ export default function TechStack() {
       {activeWfObj && (
         <div className="tech-flow-banner" role="region" aria-label={`${activeWfObj.name} sequence`}>
           <div className="tech-flow-banner__info">
-            <span className="tech-flow-banner__badge">{activeWfObj.icon} {activeWfObj.name}</span>
+            <span className="tech-flow-banner__badge">{activeWfObj.name}</span>
             <span className="tech-flow-banner__summary">{activeWfObj.summary}</span>
           </div>
           <div className="tech-flow-banner__rail">

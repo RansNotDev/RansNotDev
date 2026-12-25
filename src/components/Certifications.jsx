@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import Icon from './Icon'
 import './Certifications.css'
 
 const categories = [
@@ -203,21 +202,10 @@ const certifications = [
 ]
 
 export default function Certifications() {
-  const [revealed, setRevealed] = useState(false)
   const [activeCategory, setActiveCategory] = useState('all')
   const [activeImageCert, setActiveImageCert] = useState(null)
-  const sectionRef = useRef(null)
   const closeRef = useRef(null)
   const triggerRef = useRef(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setRevealed(true); observer.disconnect() } },
-      { threshold: 0.1 }
-    )
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
 
   // Modal: Escape to close, lock scroll
   useEffect(() => {
@@ -242,228 +230,24 @@ export default function Certifications() {
     ? certifications
     : certifications.filter(c => c.category === activeCategory)
 
-  const featuredCert = certifications.find(c => c.featured)
-
   return (
-    <section className={`certs${revealed ? ' certs--revealed' : ''}`} id="certifications" ref={sectionRef}>
-      <div className="certs__container">
-
-        <div className="certs__header">
-          <span className="certs__prompt">&gt;</span>
-          <h2 className="certs__heading">Verified Credentials & Certifications</h2>
-          <span className="certs__line" />
-          <span className="certs__count">{certifications.length} verified credentials</span>
-        </div>
-
-        {/* Featured Tier 1 Credential Showcase */}
-        {featuredCert && (
-          <article className="certs__featured" style={{ transitionDelay: revealed ? '80ms' : '0ms' }}>
-            <div
-              className="certs__featured-visual"
-              onClick={(e) => handleOpenLightbox(featuredCert, e)}
-              role="button"
-              tabIndex={0}
-              aria-label={`Inspect ${featuredCert.title} certificate image`}
-              onKeyDown={(e) => e.key === 'Enter' && handleOpenLightbox(featuredCert, e)}
-            >
-              <img
-                src={featuredCert.image}
-                alt={`${featuredCert.title} Certificate`}
-                className="certs__featured-img"
-              />
-              <div className="certs__featured-overlay">
-                <span className="certs__preview-badge">
-                  <Icon name="spark" size={14} /> Inspect Full Certificate 🔍
-                </span>
-              </div>
-            </div>
-
-            <div className="certs__featured-body">
-              <div className="certs__featured-top">
-                <div className="certs__featured-issuer-wrap">
-                  <span className="certs__featured-issuer-tag" style={{ color: featuredCert.issuerColor }}>
-                    {featuredCert.issuerBadge}
-                  </span>
-                  <span className="certs__verified-badge">
-                    <span className="certs__status-dot" /> {featuredCert.date}
-                  </span>
-                </div>
-                <span className="certs__cred-id">ID: {featuredCert.credentialId}</span>
-              </div>
-
-              <h3 className="certs__featured-title">{featuredCert.title}</h3>
-              <p className="certs__featured-summary">{featuredCert.summary}</p>
-
-              {/* What I Built Callout */}
-              <div className="certs__featured-built">
-                <div className="certs__built-header">
-                  <span className="certs__built-tag">🛠️ WHAT I BUILT</span>
-                  {featuredCert.appliedIn && (
-                    <a href={featuredCert.appliedIn.href} className="certs__built-project-link">
-                      Applied in: {featuredCert.appliedIn.label} →
-                    </a>
-                  )}
-                </div>
-                <p className="certs__built-desc">{featuredCert.whatIBuilt}</p>
-              </div>
-              
-              <ul className="certs__skills" aria-label="Skills validated">
-                {featuredCert.skills.map(skill => (
-                  <li key={skill} className="certs__skill-tag">{skill}</li>
-                ))}
-              </ul>
-
-              <div className="certs__featured-actions">
-                <button
-                  type="button"
-                  className="certs__action-btn certs__action-btn--preview"
-                  onClick={(e) => handleOpenLightbox(featuredCert, e)}
-                >
-                  Inspect Certificate 🔍
-                </button>
-                {featuredCert.externalUrl && (
-                  <a
-                    href={featuredCert.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="certs__action-btn certs__action-btn--primary"
-                  >
-                    Verify Online <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        )}
-
-        {/* Filter Categories */}
-        <div className="certs__filters" role="tablist" aria-label="Certification categories">
-          {categories.map(cat => {
-            const count = cat.id === 'all'
-              ? certifications.length
-              : certifications.filter(c => c.category === cat.id).length
-            return (
-              <button
-                type="button"
-                key={cat.id}
-                role="tab"
-                aria-selected={activeCategory === cat.id}
-                className={`certs__filter-tab${activeCategory === cat.id ? ' certs__filter-tab--active' : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
-              >
-                {cat.label} <span className="certs__tab-count">({count})</span>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* All Certificates Grid with Images & "What I Built" */}
-        <div className="certs__grid">
-          {filteredCerts.map((cert, i) => (
-            <article
-              className="certs__card"
-              key={cert.id}
-              style={{ transitionDelay: revealed ? `${80 + i * 40}ms` : '0ms' }}
-            >
-              {/* Certificate Image Preview */}
-              <div
-                className="certs__card-preview"
-                onClick={(e) => handleOpenLightbox(cert, e)}
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${cert.title} Certificate`}
-                onKeyDown={(e) => e.key === 'Enter' && handleOpenLightbox(cert, e)}
-              >
-                <img
-                  src={cert.image}
-                  alt={`${cert.title} Certificate`}
-                  className="certs__card-img"
-                  loading="lazy"
-                />
-                <div className="certs__card-preview-overlay">
-                  <span className="certs__preview-badge">
-                    <Icon name="spark" size={13} /> Inspect Certificate 🔍
-                  </span>
-                </div>
-              </div>
-
-              {/* Card Header */}
-              <div className="certs__card-header">
-                <div className="certs__issuer-wrap">
-                  <span className="certs__card-icon">
-                    <Icon name={cert.icon} size={18} />
-                  </span>
-                  <div className="certs__issuer-info">
-                    <span className="certs__issuer-name">{cert.issuer}</span>
-                    <span className="certs__cred-status">● {cert.date}</span>
-                  </div>
-                </div>
-                <span className="certs__issuer-badge" style={{ color: cert.issuerColor }}>
-                  {cert.issuerBadge}
-                </span>
-              </div>
-
-              {/* Card Body */}
-              <div className="certs__card-body">
-                <h3 className="certs__title">{cert.title}</h3>
-                
-                {/* ── Prominent "What I Built" Box ── */}
-                <div className="certs__built-box">
-                  <div className="certs__built-header">
-                    <span className="certs__built-tag">🛠️ WHAT I BUILT</span>
-                    {cert.appliedIn && (
-                      <a href={cert.appliedIn.href} className="certs__built-project-link">
-                        {cert.appliedIn.label} →
-                      </a>
-                    )}
-                  </div>
-                  <p className="certs__built-desc">{cert.whatIBuilt}</p>
-                </div>
-
-                <div className="certs__cred-id-row">
-                  <span className="certs__cred-label">ID:</span>
-                  <code className="certs__cred-code">{cert.credentialId}</code>
-                </div>
-
-                <div className="certs__card-skills">
-                  {cert.skills.slice(0, 3).map(skill => (
-                    <span key={skill} className="certs__card-skill-chip">{skill}</span>
-                  ))}
-                  {cert.skills.length > 3 && (
-                    <span className="certs__card-skill-more">+{cert.skills.length - 3}</span>
-                  )}
-                </div>
-              </div>
-
-              {/* Card Footer Actions */}
-              <div className="certs__card-footer">
-                <button
-                  type="button"
-                  className="certs__btn certs__btn--preview"
-                  onClick={(e) => handleOpenLightbox(cert, e)}
-                >
-                  Inspect Certificate 🔍
-                </button>
-                {cert.externalUrl ? (
-                  <a
-                    href={cert.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="certs__btn certs__btn--verify"
-                  >
-                    Verify ↗
-                  </a>
-                ) : (
-                  <span className="certs__verified-stamp">Verified Completion</span>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
+    <section className="directory" id="certifications">
+      <div className="directoryHeader">
+        <h2>Credentials</h2>
+        <select aria-label="Filter credentials" value={activeCategory} onChange={e => setActiveCategory(e.target.value)}>
+          {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.label}</option>)}
+        </select>
+      </div>
+      <div className="directoryRows">
+        {filteredCerts.map(cert => (
+          <button key={cert.id} onClick={e => handleOpenLightbox(cert, e)}>
+            <span>{cert.issuer}</span>
+            <strong>{cert.title}</strong>
+            <span>View certificate ↗</span>
+          </button>
+        ))}
       </div>
 
-      {/* ── High-Resolution Certificate Lightbox Modal ── */}
       {activeImageCert && (
         <div className="certs-modal" onClick={() => setActiveImageCert(null)}>
           <div
@@ -523,7 +307,7 @@ export default function Certifications() {
               {/* Lightbox Caption with "What I Built" */}
               <div className="certs-modal__caption">
                 <div className="certs-modal__caption-tag">
-                  <strong>🛠️ What I Built:</strong> {activeImageCert.whatIBuilt}
+                  {activeImageCert.whatIBuilt}
                 </div>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { socialLinks } from '../data/socials'
+import { RESUME, socialLinks } from '../data/socials'
 import Icon from './Icon'
 import './Hero.css'
 
@@ -25,8 +25,8 @@ export default function Hero() {
           Templado<span>.</span>
         </h1>
         <p>
-          I help teams move data into SAP S/4HANA and build web apps for
-          everything from clinic bookings to property listings.
+          I map and check legacy data before it moves into SAP S/4HANA.
+          I also build web apps for booking dental visits and property viewings.
         </p>
         <div className="actions">
           <a href="#projects">
@@ -37,13 +37,7 @@ export default function Hero() {
               <Icon name={link.icon} size={22} />
             </a>
           ))}
-          <button
-            onClick={() => window.dispatchEvent(new Event('open-notdev-ai'))}
-            aria-label="Ask my AI assistant"
-            title="Ask my AI assistant"
-          >
-            <Icon name="message" />
-          </button>
+          <a href={RESUME} target="_blank" rel="noreferrer">Résumé ↗</a>
         </div>
       </div>
       <figure>
@@ -57,10 +51,7 @@ export default function Hero() {
             src={shades ? '/profile_lightmode.png' : '/profile_darkmode.png'}
             alt="Rany Boy Templado"
           />
-          <span aria-hidden="true">
-            +<i>+</i>
-          </span>
-          <b>↻ Switch look</b>
+          <b>{shades ? 'Remove shades' : 'Add shades'}</b>
         </button>
         <figcaption>
           Cavite, Philippines <time>{time} PHT</time>

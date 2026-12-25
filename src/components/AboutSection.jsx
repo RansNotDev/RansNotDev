@@ -3,7 +3,7 @@ const experiences = [
     id: 5,
     title: 'Associate Software Engineer',
     period: '2026 — Present',
-    desc: 'Specializing in SAP Data Migration, schema mapping, and validation pipelines for enterprise ERP workflows.',
+    desc: 'I map source fields to SAP S/4HANA, clean records and check the results after import.',
     tags: ['SAP S/4HANA', 'LTMC / LTMOM', 'Data Cleansing'],
     current: true,
   },
@@ -11,28 +11,28 @@ const experiences = [
     id: 4,
     title: 'Data Entry Associate',
     period: '2026',
-    desc: 'Processed high-volume billing records, investigated data discrepancies, and maintained enterprise quality.',
+    desc: 'I checked billing records and investigated mismatches in the data.',
     tags: ['Data Operations', 'Excel Automation', 'Audit'],
   },
   {
     id: 3,
     title: 'Customer Service Representative',
     period: '2025 — 2026',
-    desc: 'Resolved customer issues, documented interactions, and sharpened clear communication under pressure.',
+    desc: 'I helped customers resolve issues and documented each interaction for the support team.',
     tags: ['Support', 'CRM Systems', 'Communication'],
   },
   {
     id: 2,
     title: 'Freelance Web Developer',
     period: '2022 — Present',
-    desc: 'Architected and deployed responsive client portals, booking engines, and custom business solutions.',
+    desc: 'I build client portals and booking systems with React, PHP and MySQL.',
     tags: ['React', 'PHP', 'MySQL', 'Full-Stack'],
   },
   {
     id: 1,
     title: 'BS Information Technology (BSIT)',
     period: '2021 — 2025',
-    desc: 'Foundational degree in systems analysis, relational database design, and software engineering.',
+    desc: 'I studied systems analysis, relational database design and software engineering.',
     tags: ['Systems Analysis', 'Database Design', 'Software Engineering'],
   },
 ]
@@ -53,7 +53,10 @@ export default function AboutSection() {
           <p>{item.desc}</p>
         </details>
       ))}
-      <TechStack />
+      <details className="toolDirectory">
+        <summary>Tools I use <small>Browse by category</small></summary>
+        <TechStack />
+      </details>
     </section>
   )
 }

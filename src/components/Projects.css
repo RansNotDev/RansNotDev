@@ -3,29 +3,23 @@
   border-top: 1px solid var(--text);
   padding: 40px 0 72px;
 }
-.workBar {
+.workIndex {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin: 22px 0 32px;
+  border-bottom: 1px solid var(--border);
 }
-.workBar h2 {
-  margin-right: auto;
+.workIndex button {
+  color: var(--text-muted);
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
 }
-.workBar small {
-  margin-right: 12px;
+.workIndex button[aria-pressed=true] {
+  border-color: var(--accent);
+  color: var(--text);
 }
-.work .workBar button {
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  width: 46px;
-  height: 46px;
-  font: 24px Arial;
-}
-.work .workBar button:hover {
-  background: var(--text);
-  color: var(--bg);
-}
+.workIndex button:hover { color: var(--accent); }
 .work article {
   display: grid;
   grid-template-columns: 55% 40%;
@@ -73,11 +67,6 @@
   .preview img {
     max-height: 48vw;
   }
-  .workBar small {
-    display: none;
-  }
-  .work .workBar button {
-    width: 36px;
-    height: 36px;
-  }
+  .workIndex { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .workIndex button { justify-items: start; font-size: 15px; }
 }

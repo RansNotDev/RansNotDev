@@ -32,11 +32,6 @@
   --accent: #bd3017;
   --accent-soft: #ffe5dc;
 }
-.app .chat-fab:not(.chat-fab--open),
-.articles__prompt,
-.certs__prompt {
-  display: none;
-}
 .mast,
 .intro,
 .work,
@@ -67,11 +62,60 @@
 }
 .work h2,
 .career h2,
-.articles .articles__heading,
-.certs .certs__heading {
+.directory h2,
+.footer h2 {
   font:
     600 clamp(30px, 4vw, 52px)/1.1 Arial,
     sans-serif;
   letter-spacing: -0.065em;
   color: var(--text);
+}
+.directory, .footer {
+  width: min(1120px, 89%);
+  margin: auto;
+  border-top: 1px solid var(--text);
+  padding: 40px 0 72px;
+}
+.directoryHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+.directory select {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  font: inherit;
+  border-radius: 5px;
+  padding: 8px 12px;
+}
+.directoryRows button {
+  display: grid;
+  grid-template-columns: 21% 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 14px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  padding: 19px 0;
+  cursor: pointer;
+}
+.directoryRows strong {
+  font-size: clamp(18px, 1.65vw, 23px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  color: var(--text);
+}
+.directoryRows button:hover strong { color: var(--accent); }
+@media (max-width: 700px) {
+  .directoryRows button { grid-template-columns: 1fr auto; gap: 6px; }
+  .directoryRows strong { grid-area: 2 / 1 / 3 / -1; }
 }

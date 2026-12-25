@@ -23,7 +23,7 @@ npm run dev
 
 Vite serves the React frontend. Run `npm run build` to generate `dist/` and `npm run preview` to inspect the production bundle.
 
-For the API routes, use `npx vercel dev` with server-side environment variables. Chat needs a configured provider such as `GEMINI_API_KEY`. Contact uses `RESEND_API_KEY` with optional `CONTACT_FROM` and `CONTACT_TO`. The visitor counter uses `MONGODB_URI` and optionally `MONGODB_DB`. Keep credentials out of Git and client-side Vite variables.
+Vite serves the chat and contact API routes locally. For live chat, configure a server-side provider such as `GEMINI_API_KEY`. Without one, chat can still answer common questions from the portfolio. Contact uses `RESEND_API_KEY` with optional `CONTACT_FROM` and `CONTACT_TO`. Keep credentials out of Git and client-side Vite variables.
 
 ## Editing the site
 
