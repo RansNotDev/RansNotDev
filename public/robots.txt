@@ -4,4 +4,4 @@ Allow: /
 # Keep serverless API routes out of search results
 Disallow: /api/
 
-Sitemap: https://ransnotdev.vercel.app/sitemap.xml
+Sitemap: https://www.ranytemplado.tech/sitemap.xml

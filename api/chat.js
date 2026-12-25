@@ -271,7 +271,7 @@ function getProviderList(messages) {
       messages,
       timeout,
       {
-        'HTTP-Referer': 'https://ransnotdev.vercel.app',
+        'HTTP-Referer': 'https://www.ranytemplado.tech',
         'X-Title': 'Rany Templado Portfolio',
       }
     ),

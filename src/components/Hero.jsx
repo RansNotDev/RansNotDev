@@ -1,74 +1,71 @@
-import Icon from './Icon'
+import { useState, useEffect } from 'react'
 import { socialLinks } from '../data/socials'
-import InteractivePortrait from './InteractivePortrait'
+import Icon from './Icon'
 import './Hero.css'
 
-export default function Hero({ theme = 'dark' }) {
-  const isDark = theme === 'dark'
-
+const clock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Manila',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+export default function Hero() {
+  const [shades, setShades] = useState(false)
+  const [time, setTime] = useState(() => clock.format())
+  useEffect(() => {
+    const timer = setInterval(() => setTime(clock.format()), 10000)
+    return () => clearInterval(timer)
+  }, [])
   return (
-    <section className="hero" id="hero">
-      <div className="hero__layout">
-        <div className="hero__intro">
-          <div className="hero__status">
-            <span className="hero__status-dot" aria-hidden="true" />
-            <span>Available for opportunities</span>
-          </div>
-
-          <h1 className="hero__title">
-            Hi, I'm <em>Rany</em>.
-          </h1>
-
-          <p className="hero__role">
-            Associate Software Engineer
-          </p>
-
-          <p className="hero__bio">
-            Specializing in SAP data migration, automated ETL pipelines, and resilient full-stack web applications.
-          </p>
-
-          <div className="hero__actions">
-            <a href="#projects" className="hero__action hero__action--primary">
-              View Work <span aria-hidden="true">↘</span>
+    <section className="intro" id="hero">
+      <div>
+        <div className="role">Associate Software Engineer</div>
+        <h1>
+          Rany Boy
+          <br />
+          Templado<span>.</span>
+        </h1>
+        <p>
+          I help teams move data into SAP S/4HANA and build web apps for
+          everything from clinic bookings to property listings.
+        </p>
+        <div className="actions">
+          <a href="#projects">
+            View work <span>↓</span>
+          </a>
+          {socialLinks.slice(0, 2).map((link) => (
+            <a key={link.name} href={link.url} aria-label={link.name}>
+              <Icon name={link.icon} size={22} />
             </a>
-            <button
-              type="button"
-              className="hero__action hero__action--resume hero__action--disabled"
-              disabled
-              aria-disabled="true"
-              title="Résumé is temporarily unavailable"
-            >
-              Résumé · Temporarily Unavailable
-            </button>
-          </div>
-
-          <div className="hero__socials-wrap">
-            <ul className="hero__socials" aria-label="Social profiles">
-              {socialLinks.map(s => (
-                <li key={s.name}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Rany Templado on ${s.name} (opens in new tab)`}
-                  >
-                    <Icon name={s.icon} size={18} />
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="mailto:ranyboytemplado@gmail.com" aria-label="Email Rany Templado">
-                  <Icon name="message" size={18} />
-                </a>
-              </li>
-            </ul>
-          </div>
+          ))}
+          <button
+            onClick={() => window.dispatchEvent(new Event('open-notdev-ai'))}
+            aria-label="Ask my AI assistant"
+            title="Ask my AI assistant"
+          >
+            <Icon name="message" />
+          </button>
         </div>
-
-        <aside className="hero__visual" aria-label="Profile">
-          <InteractivePortrait isDark={isDark} />
-        </aside>
       </div>
+      <figure>
+        <button
+          className="shot"
+          onClick={() => setShades(!shades)}
+          aria-pressed={shades}
+          aria-label="Toggle sunglasses"
+        >
+          <img
+            src={shades ? '/profile_lightmode.png' : '/profile_darkmode.png'}
+            alt="Rany Boy Templado"
+          />
+          <span aria-hidden="true">
+            +<i>+</i>
+          </span>
+          <b>↻ Switch look</b>
+        </button>
+        <figcaption>
+          Cavite, Philippines <time>{time} PHT</time>
+        </figcaption>
+      </figure>
     </section>
   )
 }
