@@ -17,7 +17,7 @@ Run `node --test scripts/chat.test.js scripts/mail.test.js` to check the assista
 
 ## Editing the site
 
-- The root `README.md` is the GitHub profile. The cover illustration in `public/cavite.svg` belongs to the profile.
+- The root `README.md` is the GitHub profile. The cover illustration in `github-profile/inbox.svg` belongs to the profile.
 - Update the introduction in `src/components/MailContent.jsx` and social profiles in `src/data/socials.js`.
 - Edit project descriptions in `src/data/projects.js`. The portfolio and assistant share these entries. Set inbox subject lines and labels in `src/data/mail.js`.
 - Update career entries in `src/data/experiences.js` and credentials in `src/data/certifications.js`.

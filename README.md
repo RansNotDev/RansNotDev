@@ -1,19 +1,31 @@
-[![Rany Boy Templado — an illustrated view across the lake from Cavite](./public/cavite.svg)](https://www.ranytemplado.tech/)
+[![My Portfolio — Rany Boy Templado, Associate Software Engineer](./github-profile/inbox.svg)](https://www.ranytemplado.tech/)
 
-**Associate Software Engineer** · Trece Martires, Cavite, Philippines
+[My Portfolio](https://www.ranytemplado.tech/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/ranyboy-templado) &nbsp; · &nbsp; [Email me](mailto:ranyboytemplado001@gmail.com) &nbsp; · &nbsp; [Request résumé access](https://drive.google.com/file/d/17V8QECKRK2c58F9Eni6dcAjL2lJ1zQvj/view?usp=drivesdk)
 
-In my previous data entry role, I tracked down mismatches in billing records. Today I work on [SAP S/4HANA data migration](https://www.ranytemplado.tech/#sap-migration). I map fields between systems, check the data before importing it and compare each migrated row with its source.
+Hi, I’m Rany. I’m based in **Trece Martires, Cavite, Philippines**. I used to track down mismatches in billing records. Now I work on SAP S/4HANA migrations, mapping fields between systems and checking each imported record against its source.
 
-I also build web applications with React, PHP and MySQL.
+I also build web apps with React, PHP and MySQL. I designed [this portfolio](./src/App.jsx) like an inbox so you can search my work, open a project and star it for later.
 
-[Portfolio](https://www.ranytemplado.tech/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/ranyboy-templado) &nbsp; · &nbsp; [Request résumé access](https://drive.google.com/file/d/17V8QECKRK2c58F9Eni6dcAjL2lJ1zQvj/view?usp=drivesdk) &nbsp; · &nbsp; [Email me](mailto:ranyboytemplado001@gmail.com)
+## Project inbox
 
-### Selected projects
+| Project | Subject | Open |
+| --- | --- | --- |
+| **SAP S/4HANA** | Checking legacy records before and after migration | [Preview](./public/projects/sap-migration.png) |
+| **PhysiCapital** | Tracking expenses and workouts in one dashboard | [Preview](./public/projects/physicapital.png) |
+| **Urban & Co.** | Coordinating property viewings between agents and clients | [Preview](./public/projects/real-estate.png) |
+| **DentalCare** | Booking visits around a dentist’s schedule | [Preview](./public/projects/dental-clinic.png) |
+| **Portfolio assistant** | Answering questions when an AI provider times out | [Source](./api/chat.js) · [Tests](./scripts/chat.test.js) |
 
-- [DentalCare](https://www.ranytemplado.tech/#dental-clinic) — Appointment booking, reminders and role-based access to patient records. Built with PHP and MySQL.
-- [Urban & Co.](https://www.ranytemplado.tech/#real-estate) — A property viewing calendar with separate tools for agents and clients.
-- [Portfolio assistant](./api/chat.js) — A look at how I handle provider timeouts and keep common questions answerable when the model is offline. [See the tests](./scripts/chat.test.js).
+## Notes for new developers
 
-### [Notes for new developers](https://www.ranytemplado.tech/#articles)
+I graduated in IT in 2025. Here are three things I wish I’d heard more about in class.
 
-I graduated in IT in 2025. I write about the parts of starting a software career that came up outside class, from finding a mentor to dealing with burnout.
+- [Four skills I use at work that school didn’t grade](./content/articles/01-unspoken-skills.md)
+- [How to ask a mentor for useful feedback](./content/articles/03-seeking-mentors.md)
+- [Burnout and self-doubt after graduation](./content/articles/04-burnout-imposter.md)
+
+---
+
+I’m open to software engineering roles and freelance projects. [Send me a note](mailto:ranyboytemplado001@gmail.com) about what you’re building.
+
+To see my résumé, [request Viewer access on Google Drive](https://drive.google.com/file/d/17V8QECKRK2c58F9Eni6dcAjL2lJ1zQvj/view?usp=drivesdk). Once I approve your request, open the link with the same Google account.

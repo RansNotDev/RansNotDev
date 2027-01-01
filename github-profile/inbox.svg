@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 212" width="960" height="212" role="img" aria-labelledby="title description">
+  <title id="title">Rany Boy Templado — My Portfolio</title>
+  <desc id="description">A blue paper airplane taking off from Cavite, Philippines.</desc>
+  <rect width="960" height="212" rx="22" fill="#edf4ff"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g transform="translate(40 35)" fill="none" stroke="#0b57d0" stroke-width="2.3" stroke-linejoin="round">
+      <rect width="29" height="21" rx="4"/>
+      <path d="m1 3 13.5 10L28 3"/>
+    </g>
+    <text x="81" y="53" font-size="21" font-weight="600" fill="#0b57d0">My Portfolio</text>
+    <text x="37" y="122" font-size="56" font-weight="600" letter-spacing="-2" fill="#172b48">Rany Boy Templado</text>
+    <text x="40" y="169" font-size="24" fill="#425875">Associate Software Engineer</text>
+  </g>
+  <path fill="none" d="M470 170C545 203 703 157 656 98C625 60 584 141 666 153Q738 165 807 93" stroke="#729ee9" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"/>
+  <g transform="translate(525 14) scale(1.62)">
+    <path d="M139 34L241 9 183 57Z" fill="#aecbfa"/>
+    <path d="M183 57L241 9 211 84Z" fill="#538bf5"/>
+    <path d="M169 50L241 9 183 57 173 75Z" fill="#2263cb"/>
+    <path d="M173 75L183 57 193 67Z" fill="#144d9c"/>
+    <path d="M104 25h12m-6-6v12M231 94h10m-5-5v10" stroke="#f5b52b" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="125" cy="63" r="4" fill="#34a853"/><circle cx="70" cy="28" r="3" fill="#ea4335"/>
+  </g>
+</svg>
