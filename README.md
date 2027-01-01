@@ -6,7 +6,7 @@ In my previous data entry role, I tracked down mismatches in billing records. To
 
 I also build web applications with React, PHP and MySQL.
 
-[Portfolio](https://www.ranytemplado.tech/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/ranyboy-templado) &nbsp; · &nbsp; [Résumé (PDF)](./public/Rany_Boy_Templado_Resume.pdf) &nbsp; · &nbsp; [Email me](mailto:ranyboytemplado001@gmail.com)
+[Portfolio](https://www.ranytemplado.tech/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/ranyboy-templado) &nbsp; · &nbsp; [Request résumé access](https://drive.google.com/file/d/17V8QECKRK2c58F9Eni6dcAjL2lJ1zQvj/view?usp=drivesdk) &nbsp; · &nbsp; [Email me](mailto:ranyboytemplado001@gmail.com)
 
 ### Selected projects
 

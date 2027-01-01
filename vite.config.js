@@ -73,5 +73,10 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), localApi()],
+    server: {
+      fs: {
+        deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.private-resume/**'],
+      },
+    },
   }
 })

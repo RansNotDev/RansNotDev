@@ -12,7 +12,7 @@ const availability = `Rany is open to suitable software engineering, web develop
 const contact = [
   `[${EMAIL}](mailto:${EMAIL})`,
   ...socialLinks.map(link => `[${link.name}](${link.url})`),
-  `[Résumé (PDF)](${RESUME})`,
+  `[Request résumé access](${RESUME})`,
 ].join(' · ')
 
 const details = projects.map(([title, category, , description, tools]) =>
@@ -21,11 +21,15 @@ const details = projects.map(([title, category, , description, tools]) =>
 
 export const PORTFOLIO_CONTEXT = [
   bio, sap, skills, ...details, experience, degree, certs, availability, contact,
+  'The résumé is restricted. Request Viewer access on Google Drive and use the same Google account after approval.',
 ].join('\n\n')
 
 // Only called after scope checks. Keep useful answers available without a model.
 export function portfolioAnswer(question) {
-  if (/contact|reach|e-?mail|github|linkedin|instagram|hire|hiring|available|availability|open to work|r[eé]sum[eé]|\bcv\b/i.test(question)) {
+  if (/r[eé]sum[eé]|\bcv\b/i.test(question)) {
+    return 'Sign in to Google Drive with the email you want to use, then request Viewer access. Once Rany approves, open the same link with that account.\n\n' + contact
+  }
+  if (/contact|reach|e-?mail|github|linkedin|instagram|hire|hiring|available|availability|open to work/i.test(question)) {
     return availability + '\n\n' + contact
   }
   if (/certificat|credentials/i.test(question)) return certs

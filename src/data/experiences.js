@@ -1,4 +1,4 @@
-const experiences = [
+export const experiences = [
   {
     id: 5,
     title: 'Associate Software Engineer',
@@ -30,29 +30,3 @@ const experiences = [
     desc: 'I studied systems analysis, relational database design and software engineering.',
   },
 ]
-
-import TechStack from './TechStack'
-import './AboutSection.css'
-
-export default function AboutSection() {
-  return (
-    <section id="about" className="career">
-      <h2>Experience & education</h2>
-      <ol>
-        {experiences.map(item => (
-          <li key={item.id}>
-            <span>{item.period}</span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <details className="toolDirectory">
-        <summary>Tools I use</summary>
-        <TechStack />
-      </details>
-    </section>
-  )
-}

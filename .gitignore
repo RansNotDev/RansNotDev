@@ -16,3 +16,9 @@ dist/
 *.log
 .vercel
 .env*
+
+# Local copies and source for the restricted résumé
+.private-resume/
+*Resume.pdf
+*Resume.html
+scripts/generate-resume.cjs
